@@ -687,6 +687,56 @@
 
     .hidden { display: none !important; }
 
+    
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .preset-btn {
+      background: var(--surface-alt);
+      color: var(--court);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      background: var(--court-soft);
+      border-color: var(--court-mid);
+    }
+    .faq-section {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .faq-section h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--court);
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .faq-item h3 {
+      margin: 0 0 4px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .faq-item p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
     /* Print Stylesheet */
     @media print {
       header.topbar, .setup-col, .workspace-bar, .timer-strip, .kits-section, .toast, .no-print {
@@ -701,6 +751,46 @@
     }
     .print-header { display: none; }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does a rotating-partner pickleball round robin handle 7, 9, or 10 players?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CourtGrid balances sit-outs (byes) across every round so no player sits out twice in a row and total games per player stay within 1 game, even for odd or awkward headcounts like 7, 9, 10, or 14 players."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many rounds should we play for 8, 10, or 12 players?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For 8 players on 2 courts, 7 rounds let every player partner with every other player once. For 10 players (2 courts) or 12 players (3 courts), 7 to 9 rounds fit cleanly into a standard 2-hour open-play session."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should we play games to 11 or 15 with a 12-minute court timer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Games to 11 (win by 1 or 2) paired with a 12-minute round timer keep 2-hour open-play blocks on schedule. Switch to games to 15 with a 15-minute timer for rally scoring or fewer rounds."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does CourtGrid work offline without an account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. CourtGrid runs 100% in your browser with no login or email required, saves your roster and scores locally, and works offline once loaded—even when court Wi-Fi drops."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -719,6 +809,7 @@
         </div>
       </a>
       <div class="top-actions">
+        <a class="pill-link" href="../courtgrid-bracket/">Tournament Brackets ↗</a>
         <a class="pill-link" href="#organizer-kits">Season Sheets &amp; Kits</a>
         <a class="pill-link" href="https://dinkpawco.etsy.com" target="_blank" rel="noopener">Dink &amp; Paw Shop ↗</a>
       </div>
@@ -748,6 +839,13 @@
           <button type="button" class="btn btn-outline btn-sm" id="btn-reset">Reset</button>
         </div>
 
+                <div class="presets-row" aria-label="Quick headcount presets">
+          <button type="button" class="preset-btn" data-preset="6,1,6">6P · 1 Ct</button>
+          <button type="button" class="preset-btn" data-preset="8,2,7">8P · 2 Cts</button>
+          <button type="button" class="preset-btn" data-preset="9,2,8">9P · 2 Cts</button>
+          <button type="button" class="preset-btn" data-preset="10,2,8">10P · 2 Cts</button>
+          <button type="button" class="preset-btn" data-preset="12,3,7">12P · 3 Cts</button>
+        </div>
         <div class="field-grid">
           <div class="field full">
             <label for="session-name">Session / Club Name</label>
@@ -921,6 +1019,28 @@
           </div>
           <a class="btn btn-outline btn-sm btn-full" href="https://dinkpawco.etsy.com/listing/4638997188" target="_blank" rel="noopener">View Club Shirts ↗</a>
         </article>
+      </div>
+    </section>
+
+    <section class="faq-section no-print" id="faq">
+      <h2>Pickleball Round-Robin FAQ</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>How do 7, 9, or 10-player rotating schedules stay fair?</h3>
+          <p>CourtGrid rotates sit-outs evenly across rounds so no one sits out twice before everyone has had a bye, keeping games per player within 1 across odd or awkward headcounts.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How many rounds for 8, 10, or 12 players?</h3>
+          <p>With 8 players on 2 courts, 7 rounds let everyone partner with every other player once. For 10 players (2 courts) or 12 players (3 courts), 7–9 rounds fit cleanly into a 2-hour block.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Games to 11 vs. 15 with a 12-minute timer?</h3>
+          <p>Games to 11 paired with the built-in 12-minute court timer keep open play moving on schedule. Use games to 15 with a 15-minute timer for rally scoring or fewer total rounds.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does CourtGrid work offline with zero login?</h3>
+          <p>Everything runs locally in your browser and saves to your device—no account, app download, or court Wi-Fi needed. Use Copy Group Link to text the full schedule to your club chat.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -1854,6 +1974,23 @@
       elBtnSoundToggle.addEventListener('click', function () {
         timer.soundOn = !timer.soundOn;
         elBtnSoundToggle.textContent = timer.soundOn ? 'Sound: On' : 'Sound: Off';
+      });
+
+            document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var parts = btn.getAttribute('data-preset').split(',').map(Number);
+          state.format = 'rotating';
+          state.playerCount = parts[0];
+          state.courtCount = parts[1];
+          state.roundCount = parts[2];
+          elFormat.value = 'rotating';
+          elPlayerCount.value = String(state.playerCount);
+          elCourtCount.value = String(state.courtCount);
+          elRoundCount.value = String(state.roundCount);
+          ensurePlayers(state.playerCount);
+          generateSchedule();
+          showToast('Preset loaded: ' + parts[0] + ' players on ' + parts[1] + ' court' + (parts[1] > 1 ? 's' : '') + ' (' + parts[2] + ' rounds).');
+        });
       });
 
       loadInitialState();
